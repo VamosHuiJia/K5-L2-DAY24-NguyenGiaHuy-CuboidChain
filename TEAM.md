@@ -1,23 +1,114 @@
-# TEAM · Day 24
+# TEAM · Day 24 · CuboidChain
 
-- Mã nhóm:
-- Lớp:
+- Tên nhóm/repo: `K5-L2-DAY24-NguyenGiaHuy-CuboidChain`.
+- Khóa / Level: K5 / L2. Mã lớp chi tiết: chờ xác nhận.
+- Lead: Nguyễn Gia Huy.
+- Mã nhóm và SEED do coach cấp: chờ nhận; ghi vào `ket-qua/session.md` khi có.
+- Trạng thái: đã lập phân công; chưa có kết quả gán nhãn, audit hay QC để xác nhận hoàn thành.
 
-Dùng bí danh hoặc mã vai. Điền lịch theo từng vòng. T là tác giả, K1 và K2 là hai người kiểm khác nhau.
+## 1. Thành viên và trách nhiệm chính
 
-| Phần việc | T | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 |
-| --- | --- | --- | --- | --- | --- |
-| L1 | | | | | |
-| L2 | | | | | |
-| L3 | | | | | |
-| L4 | | | | | |
-| L5 nếu có | | | | | |
+| STT | Thành viên | MSSV | Bí danh dùng trong lịch/audit | Trách nhiệm chính |
+| --- | --- | --- | --- | --- |
+| 1 | Nguyễn Gia Huy | 2A202603215 | Huy | Lead nhóm, Script lead kiêm điều phối theo hướng dẫn nhóm 4 người |
+| 2 | Mai Quang Khải | 2A202603204 | Khai | Guideline owner: quy tắc, mã lỗi, đề xuất thay đổi và changelog |
+| 3 | Nguyễn Quốc Khánh | 2A202603238 | Khanh | Audit lead: gom audit/snapshot, báo cáo điểm yếu và cải thiện |
+| 4 | Đoàn Quang Minh | 2A202603228 | Minh | QA lead: lấy mẫu QC5, quét frame tìm vật thiếu và quyết định lô |
 
-| Trách nhiệm | Thành viên |
-| --- | --- |
-| Guideline và mã lỗi | |
-| Gom audit và snapshot | |
-| Sprint script | |
-| Nghiệm thu QC 5 | |
+Vai phụ trách không thay thế việc gán và kiểm. Mỗi người đều làm tác giả, K1 và K2 trong cả hai vòng. Dùng bí danh/mã vai khi mô tả lỗi; không xếp hạng thành viên.
 
-Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở vòng 2. Đưa phần tự đánh giá và số liệu vào báo cáo riêng của nhóm.
+## 2. Phần việc và lịch kiểm chéo
+
+Nhóm nhận đúng **24 frame do coach cấp**, chia 4 phần L1–L4, mỗi phần 6 frame khác nhau. Chưa tự chọn mã frame từ ZIP. T là tác giả; K1 và K2 là hai người kiểm khác nhau, không trùng T. Task ở máy tác giả; người kiểm sang máy đó, không chuyển task.
+
+| Phần việc | T / máy giữ task | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 | Frame |
+| --- | --- | --- | --- | --- | --- | --- |
+| L1 | Huy | Khai | Khanh | Khanh | Khai | 6 frame đầu trong danh sách coach |
+| L2 | Khai | Khanh | Minh | Minh | Khanh | 6 frame tiếp theo |
+| L3 | Khanh | Minh | Huy | Huy | Minh | 6 frame tiếp theo |
+| L4 | Minh | Huy | Khai | Khai | Huy | 6 frame cuối |
+
+Vòng 2 giữ tác giả và frame, đổi chỗ K1/K2. Thứ tự thành viên trong hai lệnh phải giống nhau:
+
+```powershell
+python scripts/session.py local/frames.txt Huy Khai Khanh Minh --out ket-qua/schedule.csv
+python scripts/session.py local/frames.txt Huy Khai Khanh Minh --round 2 --out ket-qua/schedule_r2.csv
+```
+
+Chỉ chạy sau khi nhận danh sách thật. Ghi SHA256 do lệnh in ra, SEED, task ID, máy giữ task và hai lịch vào `session.md`. SEED của phiên do coach cấp và seed lấy mẫu QC phải được ghi rõ mục đích.
+
+## 3. Phân công sản phẩm theo chặng
+
+Mốc giờ dưới đây là lịch mẫu 14:00–18:00 của repo; dùng lịch coach công bố nếu có thay đổi.
+
+| Chặng | Chủ trì | Việc và sản phẩm phải bàn giao |
+| --- | --- | --- |
+| Chuẩn bị / T1, 14:00–14:30 | Huy + Khai | Huy xác nhận fork Public, collaborator, môi trường và lịch 24 frame; Khai dẫn viết `guideline_v0.md` ≤1 trang, ≥5 Rule ID đo được về che khuất, thưa điểm, hướng đầu, đáy và Car/Truck; cả nhóm thử 2 frame. Khánh giữ `session.md`. |
+| T2, 14:30–14:45 | Cả 4; Huy điều phối | Chọn chung cấu hình Day 14 theo chi phí sửa trên 1 frame nếu có cấu hình; nếu không, dùng mặc định. Mỗi tác giả tạo/kiểm task 3D của mình, chạy/nạp pre-label và xuất `r0_L<n>.csv` trước khi sửa. |
+| T3, 14:45–15:30 | Cả 4; Khanh gom hồ sơ | Thực hiện T → K1 → K2, khoảng 15 phút/lượt. Sau mỗi lượt lưu và xuất snapshot trước khi chuyền. K1/K2 ghi audit theo từng lỗi; K2 kiểm cả lỗi K1 gây thêm và soi lại ít nhất 3 hộp. Khánh gom `audit_log_r1.csv`, đối chiếu ID với snapshot. |
+| T4, 15:30–16:05 | Huy; cả nhóm đóng góp luật | Tích hợp `ket-qua/checks.py` ≥6 luật, chạy `script_eval.py` trên toàn bộ snapshot T/K1, phân tích cờ đúng/nhầm; viết `script_report.md` với recall/precision, tử số/mẫu số và minh họa từng luật mới. |
+| T5, 16:05–16:25 | Khanh + Khai | Khánh chạy `audit_report.py`, làm `member_report_v0.md`; mỗi người chốt 1 điểm yếu, 1 hành động và chỉ số/mục tiêu. Khải gom ≥3 đề xuất vào `cr_form.csv`, trình coach duyệt ≥1, chuẩn bị guideline v1 có changelog liên kết mã đề xuất. |
+| Đổi yêu cầu, 16:25–16:30 | Khai + Huy | Tiếp nhận đơn coach chọn, ghi đề xuất/duyệt; Khải cập nhật guideline, Huy cập nhật luật và lịch vòng 2. Ghi rõ phạm vi nghiệm thu nếu coach thay đổi. |
+| T6, 16:30–17:10 | Cả 4; Huy giữ cổng script | Làm 3 lượt theo lịch vòng 2 từ bản K2 vòng 1. Mỗi lượt chạy kiểm trên bản vừa lưu, xử lý cờ hoặc ghi lý do giữ lại trước khi chuyền; xuất snapshot. Khánh gom `audit_log_r2.csv` có `co_bi_script_co`, đo lại và hoàn thiện `member_report_v1.md`. |
+| T7, 17:10–17:20 | Minh; cả nhóm kiểm mẫu | Khóa bộ v1, guideline và mốc commit. Minh lập mẫu ≥60 hộp có hạn ngạch và lịch quét frame; gom `qc5.csv`, `qc5-frames.csv`, ký `decision.md` hoặc `qc5.pdf` theo luật quyết định. |
+| T8, 17:20–17:35 | Khanh; cả nhóm đối chiếu | Chỉ dùng số coach công bố để viết `gold_report.md`: F1 theo lớp/có trọng số, hướng/đáy/kích thước, bắt thật/gây thêm/bỏ lọt và 3 nhận xét có số. Huy tổng hợp chi phí sửa, hiệu suất; không đưa Gold thô vào fork. |
+| T9 và nộp, 17:35–18:00 | Huy điều phối; cả 4 trình bày | Gom `present.pdf` đủ 5 slide; mỗi người làm exit ticket riêng. Huy kiểm cấu trúc và danh sách tệp trước khi commit/push; từng thành viên nộp URL fork lên LMS. |
+
+## 4. Việc riêng và bàn giao của từng người
+
+| Thành viên | Sản phẩm chịu trách nhiệm chính | Đóng góp sprint dự kiến | Phần slide phụ trách |
+| --- | --- | --- | --- |
+| Huy | `checks.py`, `script_report.md`, lịch và bộ slide cuối; phối hợp Khánh ghi `session.md` | Tích hợp 3 luật mẫu + ≥3 luật mới; đo hai vòng; kiểm công thức chi phí sửa/hiệu suất và quy trình nộp | Slide 1: frame/pre-label; slide 2: dây chuyền; gom slide 4 |
+| Khai | `guideline_v0.md`, `guideline_v1.md`, `cr_form.csv` | Đề xuất luật lệch trục so với cụm điểm nếu audit có căn cứ; không dùng trục điểm đơn thuần để khẳng định đầu/đuôi, phải kiểm camera | Nội dung quy tắc/đổi yêu cầu ở slide 2 và 3 |
+| Khanh | Hai audit, bộ snapshot đầy đủ, hai `member_report`, `gold_report.md` | Đề xuất luật hộp trùng/chồng lấn theo BEV-IoU, phân tích trường hợp hai vật thật đứng sát nhau | Slide 3: điểm yếu → hành động → số trước/sau |
+| Minh | Hai CSV QC5, memo quyết định và kế hoạch lấy mẫu/quét frame | Đề xuất luật hộp nghi ma kết hợp ít điểm và mặt đất; khác luật đếm điểm mẫu, phải kiểm ca che khuất thật | Slide 5: quyết định và bài học Gold; góp ví dụ slide 4 |
+
+Ba luật trên là hướng phân công, chưa phải kết quả đã triển khai. Chọn/chỉnh luật theo lỗi audit thật; mỗi luật mới cần ít nhất 1 ca bắt đúng. Nếu thiếu ca thật, dùng ca tự tạo và tách khỏi số đo. Không đưa dữ liệu VF vào AI; tuân thủ điều kiện coach cho phép dùng AI và ghi cách kiểm lại gợi ý.
+
+### Chốt mục tiêu cá nhân trước vòng 2
+
+Không điền số hay tự nhận điểm yếu trước khi có audit. Mỗi người hoàn thiện đúng một dòng sau vòng 1:
+
+| Thành viên | Điểm yếu có số từ vòng 1 | Một hành động đo được | Chỉ số / đơn vị / mẫu số | Baseline vòng 1 | Mục tiêu vòng 2 | Kết quả vòng 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Huy | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+| Khai | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+| Khanh | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+| Minh | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+
+Hai vòng dùng cùng định nghĩa, đơn vị và cơ sở so sánh, ví dụ số lỗi/10 hộp. Mục tiêu phải khác baseline. Mức đạt = `(kết quả vòng 2 − baseline) / (mục tiêu − baseline)`, chặn trong [0,1]; điểm cải thiện nhóm = 7 × trung bình mức đạt của cả 4 người. Giữ nguyên, xấu đi hoặc thiếu số đo so sánh được thì thành viên đó đạt 0 ở mục này.
+
+## 5. Điều kiện QC và hồ sơ dễ bỏ sót
+
+- **28 snapshot thật:** mỗi L có r0, r1_T, r1_K1, r1_K2, r2_T, r2_K1, r2_K2; tổng 4 × 7. Đặt dưới `ket-qua/snapshots/`, không ghi đè bản cũ. Bản nhãn v0 = toàn bộ r1_K2; v1 = toàn bộ r2_K2.
+- **Audit:** giữ đúng cột mẫu; mỗi lỗi một dòng, mức `nang/chinh/nhe`, nguồn `T/K1/PL`, bằng chứng và Rule ID hoặc tiêu chí đo. Mục tiêu ghi đủ mọi dòng; rubric yêu cầu ≥90% dòng có mã lỗi, mức và bằng chứng.
+- **Đo script:** lượt kiểm 2 đối chiếu snapshot T, lượt 3 đối chiếu K1. Không đo recall trên K2 đã sửa lỗi. Bao gồm mọi phần việc, kể cả phần không có audit; giữ `null` và giải thích khi mẫu số bằng 0. Cờ không khớp audit cần xem lại trước khi coi là cờ nhầm.
+- **Thay đổi guideline:** ≥3 đề xuất, coach duyệt ≥1; chỉ áp dụng đề xuất `da_duyet`. Changelog v1 liên kết mã đề xuất và người duyệt. Không đổi bằng miệng.
+- **Mẫu QC mặc định trong 50 m:** ≥60 hộp duy nhất toàn nhóm, ≥10 mỗi L, ≥6 ở frame khó coach chỉ định, ≥1 Truck/Bus nếu có và có dải >30–50 m nếu có. Dự kiến 15 hộp/L khi dữ liệu cho phép; bốc ngẫu nhiên có seed trong từng nhóm mẫu. Nếu không đủ hạn ngạch, báo coach, không lặp hộp để đủ số.
+- **Quét bổ sung:** chốt ≥1 frame/L, ưu tiên cả frame ít/không hộp để tìm E5; không thể phát hiện đầy đủ hộp thiếu bằng cách chỉ kiểm hộp đã có. Ghi riêng tỷ lệ frame có E5/frame đã quét.
+- **Quyết định:** sau khi xác minh phiên bản/phạm vi, lỗi nặng hoặc E5 nặng đã xác minh → Rework; dữ liệu mâu thuẫn/thiếu thông tin → Hold; thiếu hạn ngạch → Hold; lỗi chính >5% hộp mẫu → Rework; quét chưa đủ/còn ca chờ phân xử → Hold; còn lại Release. Trong 60 mẫu, 3 lỗi chính =5%, 4 lỗi chính >5%. E5 trong ≤30 m là nặng.
+- **Khóa bản v1:** cùng một bộ K2 vòng 2 phải dùng cho QC và so Gold. Nếu có sửa sau quyết định, ghi phiên bản mới và kiểm lại; không thay âm thầm bộ đã khóa.
+- **Thách thức không có điểm bonus riêng:** đơn A/B ở phút 145 do coach chọn; nhóm không tự áp dụng. Đơn A đổi phạm vi còn 30 m và siết sai số; đơn B tách Cyclist thành người/xe nếu công cụ hỗ trợ. Vì phần QC mặc định ghi 50 m, phải xác nhận với coach phạm vi và cách nghiệm thu khi có đơn đổi yêu cầu.
+- **Hiệu suất:** báo cuboid/giờ = số hộp v1 ×60 / số phút gán và kiểm cả hai vòng, ghi cách tính thời gian; báo số hộp trong 30 m trước/sau. Không có điểm hiệu suất riêng.
+- **Trình bày:** vẫn nộp đủ 5 slide kể cả coach chỉ cho nói 3 slide. Mỗi kết luận có số; slide 4 có recall/precision, slide 5 có quyết định và bài học Gold.
+
+## 6. Dữ liệu, phụ thuộc và việc còn chờ
+
+- ZIP nguồn đã tìm thấy: `C:\Users\Admin\Downloads\Data-VF.zip` (602.346.287 byte). Danh mục ZIP có 5 sequence, mỗi sequence 60 BIN, 7 camera ×60 ảnh và 1 `calib.json`: tổng 300 BIN, 2.100 JPG, 5 JSON. Đây là kiểm danh mục, chưa xác nhận nội dung/calibration.
+- Cả 2.405 tệp có cờ mã hóa: cần mật khẩu coach cấp để giải nén. Chưa giải nén hay đọc nội dung dữ liệu. Sau giải nén, truyền thư mục trực tiếp chứa `sequence_01`…`sequence_05` cho `--data-vf`, không truyền đường dẫn ZIP.
+- Cần môi trường/repo Day 14 để tạo task và chạy PointPillars; repo Day 24 không thay thế các script đó. Python ≥3.11, CVAT 2.x từ 2.83, SDK cùng nhánh major/minor; kiểm setup theo README trước khi tạo task. Chưa kiểm thực tế môi trường/CVAT của từng máy.
+- Chờ coach cấp: mã nhóm, SEED, danh sách 24 frame đúng thứ tự, frame khó, mật khẩu ZIP, đơn đổi yêu cầu/duyệt CR, Gold cuối buổi và hạn nộp cụ thể.
+- Fork Public chỉ chứa hồ sơ được phép. Không commit ZIP, BIN/PCD, camera, BEV, ảnh chụp CVAT, Gold thô hay thông tin đăng nhập. PDF chỉ dùng bảng/biểu đồ/sơ đồ. Dữ liệu giữ ở `data/` hoặc ngoài repo, nháp riêng ở `local/`.
+
+## 7. Checklist bàn giao
+
+- [ ] `session.md`, hai lịch CSV, guideline v0/v1 và `cr_form.csv`.
+- [ ] 28 snapshot đúng tên/phần việc và hai audit có bằng chứng.
+- [ ] `checks.py`, `script_report.md`, `member_report_v0.md`, `member_report_v1.md`.
+- [ ] `qc5.csv`, `qc5-frames.csv`, `decision.md` hoặc `qc5.pdf`, `gold_report.md`.
+- [ ] `present.pdf` đủ 5 slide và bản `TEAM.md` trong `ket-qua/` đồng bộ với tệp này.
+- [ ] Chạy `python -m labkit --checkpoint round-1`, `--checkpoint qc`, `--checkpoint submit` ở đúng mốc; công cụ chỉ soát hình thức, cần kiểm nội dung thủ công.
+- [ ] Soát `git diff --cached --name-only` trước commit; kiểm fork mở được trong cửa sổ ẩn danh; cả 4 người nộp URL trang chính fork và làm exit ticket riêng.
+- [ ] Hạn theo LMS/coach; nếu không có mốc riêng thì 23:59 giờ Việt Nam trong ngày lab, tính commit cuối trước hạn.
+
+Nguồn yêu cầu: [hướng dẫn chi tiết](docs/lab-day24.html), [lệnh thực hành](ngay-24/lab-24.md), [rubric](RUBRIC.md), [quy định](RULES.md), [hồ sơ nộp](SUBMISSION.md), [checkpoints](CHECKPOINTS.md). Các đường dẫn này tính từ `TEAM.md` ở gốc repo.
