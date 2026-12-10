@@ -1,8 +1,12 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
 2,L2,s04f08,7891,Car,Khai,Minh,2,E3,chinh,1,T,"R-K5-04/DX-01: 127 diem noc vuot tren top=-0.02m (len toi +0.09m) va day -1.48m hoi cao so voi dat -1.76m; da sua bot=-1.68m, h=1.78m",0
 2,L2,s04f08,7882,Car,Khai,Khanh,3,E2,nhe,1,T,"R-K5-04/DX-01: day=-1.50m cao hon mat dat -1.78m (+0.28m, sat nguong 0.30m); da ha bot=-1.70m, h=1.72m",0
-2,L4,s04f01,18335,Car,Minh,Khai,2,E3,chinh,1,T,"R-K5-04/DX-01: 1824 diem noc vuot tren top=-0.28m (len toi +0.09m); da tang h=1.88m giu nguyen day -1.78m",0
-2,L4,s04f01,18344,Car,Minh,Khai,2,E3,chinh,1,T,"R-K5-04/DX-01: 30 diem noc vuot tren top=-0.23m (len toi +0.12m); da tang h=1.80m giu nguyen day -1.67m",0
-2,L1,s05f26,35914,Car,Huy,Khanh,2,E3,chinh,1,T,"R-K5-04/DX-01: 45 diem noc vuot tren top=+0.03m (len toi +0.31m); da tang h=2.04m giu nguyen day -1.73m",0
-2,L1,s02f46,35881,Car,Huy,Khai,3,E3,nhe,1,T,"R-K5-04/DX-01: 15 diem noc vuot tren top=-0.65m (len toi -0.58m); da tang h=1.64m",0
-2,L1,s02f20,35873,Car,Huy,Khai,3,E3,nhe,1,T,"R-K5-04/DX-01: 11 diem noc vuot tren top=-0.37m (len toi -0.32m); da tang h=1.52m",0
+2,L4,s04f01,18335,Car,Minh,Khai,2,E3,chinh,1,T,R-K5-04/DX-01: 1824 diem noc vuot tren top=-0.28m (len toi +0.09m); da tang h=1.88m giu nguyen day -1.78m,0
+2,L4,s04f01,18344,Car,Minh,Khai,2,E3,chinh,1,T,R-K5-04/DX-01: 30 diem noc vuot tren top=-0.23m (len toi +0.12m); da tang h=1.80m giu nguyen day -1.67m,0
+2,L1,s05f26,35914,Car,Huy,Khanh,2,E3,chinh,1,T,R-K5-04/DX-01: 45 diem noc vuot tren top=+0.03m (len toi +0.31m); da tang h=2.04m giu nguyen day -1.73m,0
+2,L1,s02f46,35881,Car,Huy,Khai,3,E3,nhe,1,T,R-K5-04/DX-01: 15 diem noc vuot tren top=-0.65m (len toi -0.58m); da tang h=1.64m,0
+2,L1,s02f20,35873,Car,Huy,Khai,3,E3,nhe,1,T,R-K5-04/DX-01: 11 diem noc vuot tren top=-0.37m (len toi -0.32m); da tang h=1.52m,0
+2,L3,s04f02,7227,Car,Khanh,Huy,2,E2,chinh,1,T,"R-K5-04/DX-01; đáy cũ=-0.979m, mặt đường≈-1.463m, chênh=+0.484m; giữ h=1.5052m, chỉnh z -0.2262→-0.7101m để đáy về mặt đường.",1
+2,L3,s04f02,7231,Car,Khanh,Huy,2,E2,chinh,1,T,"R-K5-04/DX-01; đáy cũ=-0.976m, mặt đường≈-1.344m, chênh=+0.368m; giữ h=1.5375m, chỉnh z -0.2076→-0.5757m để đáy về mặt đường.",1
+2,L3,s04f20,7252,Car,Khanh,Huy,2,E2,chinh,1,T,"R-K5-04/DX-01; đáy cũ=-1.791m, mặt đường≈-1.211m, chênh=-0.580m; giữ h=1.4051m, chỉnh z -1.0880→-0.5084m để đáy về mặt đường.",1
+2,L3,s04f20,7255,Car,Khanh,Huy,2,E2,chinh,1,T,"R-K5-04/DX-01; đáy cũ=-1.942m, mặt đường≈-0.879m, chênh=-1.064m; giữ h=1.5265m, chỉnh z -1.1791→-0.1154m để đáy về mặt đường.",1
