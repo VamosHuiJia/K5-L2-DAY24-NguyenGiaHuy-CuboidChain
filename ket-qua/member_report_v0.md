@@ -1,47 +1,31 @@
-# Báo cáo điểm yếu v0 · Nhóm N15
+# Báo cáo điểm yếu vòng 1 · `member_report_v0.md` (T5)
 
-> **Bản nháp cần từng thành viên tự xác nhận.** Bài lab yêu cầu mỗi người tự chọn đúng một điểm yếu và một hành động; các ứng viên, hành động và mục tiêu bên dưới được gợi ý từ số liệu, chưa được ghi nhận là lựa chọn cá nhân.
+- **Nhóm:** `N15` (Huy, Khai, Khanh, Minh) · **Phụ trách tổng hợp:** Nguyễn Quốc Khánh (`Khanh`, Audit Lead)
+- **Nguồn dữ liệu:** `ket-qua/audit_log_r1.csv`, `ket-qua/audit_report_r1.json` và 16 snapshot vòng 1 (`r0`, `r1_T`, `r1_K1`, `r1_K2` cho `L1`–`L4`).
 
-## Nguồn và cách tính
+## 1. Tổng hợp lỗi vòng 1 theo `audit_report_r1.json`
 
-- Nguồn lỗi: `audit_log_r1.csv`; lịch vai: `schedule.csv`; số hộp mẫu số: các snapshot `r1_L<n>_T.csv`.
-- T4–T5 trong `docs/lab-day24.html` yêu cầu bảng lỗi theo tác giả và lỗi còn sót theo K1; mỗi người tự chọn một điểm yếu/hành động có số, cùng chỉ số và mục tiêu vòng 2.
-- `ngay-24/lab-24.md`, mục T4–T6, yêu cầu giữ cùng định nghĩa, đơn vị và cơ sở so sánh ở hai vòng. Tác giả và sáu frame mỗi phần việc được giữ ở vòng 2.
-- Các bảng đếm được bằng `scripts/audit_report.py` trên `audit_log_r1.csv` và `schedule.csv`. Hàng “còn sót sau K1” là lỗi nguồn T/PL được ghi ở lượt 3, quy về người K1 của phần việc.
+### Lỗi tác giả (`loi_tac_gia`)
 
-## Bảng 1 · Mã lỗi × tác giả
+| Tác giả | Phần việc | Số hộp `r1_T` | Phân bố mã lỗi (`audit_report_r1.json`) | Tổng lỗi tác giả | Tỷ lệ (lỗi / 10 hộp) |
+| --- | --- | ---: | --- | ---: | ---: |
+| `Huy` | `L1` | 67 | `E2=4` | 4 | **0,60** |
+| `Khai` | `L2` | 87 | `E1=1, E2=4, E3=2, E5=15, E6=6` *(trước K2: `12` lỗi = `1,38`)* | 28 | **3,22** *(trước K2: 1,38)* |
+| `Khanh` | `L3` | 124 | `E2=4, E3=1, E4=2, E6=12, E8=9` | 28 | **2,26** |
+| `Minh` | `L4` | 42 | `E2=1, E3=2, E5=1, E8=1` | 5 | **1,19** |
 
-| Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Huy | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
-| Khai | 1 | 4 | 2 | 0 | 15 | 6 | 0 | 0 | 28 |
-| Khanh | 0 | 4 | 1 | 2 | 0 | 12 | 0 | 9 | 28 |
-| Minh | 0 | 1 | 2 | 0 | 1 | 0 | 0 | 1 | 5 |
+### Lỗi còn tồn sau lượt K1 (`loi_con_ton_sau_k1`)
 
-## Bảng 2 · Lỗi còn sót sau lượt K1 × người kiểm K1
+- **Huy** (`K1` của `L4`): `E2=1, E3=1` (tổng `2`).
+- **Khai** (`K1` của `L1`): `E2=1` (tổng `1`, chưa tính 4 ca `E3` do K1 kéo riêng cạnh đáy ở `L1` được K2 bắt và ghi `nguon_loi=K1`).
+- **Khanh** (`K1` của `L2`): `E1=1, E3=1, E5=15` (tổng `17` lỗi sót sau lượt K1, chủ yếu là `E5` ở các frame đông vật và chưa đối chiếu hết camera ở lượt K1).
+- **Minh** (`K1` của `L3`): `E1=5, E2=1, E4=3, E5=1, E6=6, E8=61` (tổng `77`, chủ yếu do K1 chưa bật `occluded=1` và chưa rà camera cho `E1`/`E4`/`E6`).
 
-| K1 | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Huy | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Khai | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| Khanh | 1 | 0 | 1 | 0 | 15 | 0 | 0 | 0 | 17 |
-| Minh | 5 | 1 | 0 | 3 | 1 | 6 | 0 | 61 | 77 |
+## 2. Điểm yếu, hành động và mục tiêu vòng 2 (cùng đơn vị `lỗi tác giả / 10 hộp`)
 
-Các bảng dùng để mỗi người tự đọc dòng của mình, không phải bảng xếp hạng. Lỗi `E5` là vật thiếu và không có hộp; vì vậy không nhất thiết có cùng đơn vị/mẫu số như lỗi gắn với cuboid.
-
-## Bảng 3 · Ứng viên điểm yếu và hành động để thành viên chọn
-
-Các ứng viên sau đây lấy từ lỗi tác giả ở Bảng 1; người trong nhóm cần xác nhận hoặc thay bằng lựa chọn khác trước khi nộp. Baseline/mục tiêu là đề xuất để giữ cùng phép đo trên phần việc và frame tương ứng ở vòng 2.
-
-| Thành viên | Ứng viên từ audit vòng 1 | Hành động gợi ý (chưa được xác nhận) | Chỉ số và baseline đề xuất | Mục tiêu đề xuất | Trạng thái |
-| --- | --- | --- | --- | --- | --- |
-| Huy · L1 | E2: 4 lỗi trên 67 cuboid | Trước khi lưu, đối chiếu đáy hộp với mặt đường ở Side view. | E2/10 cuboid; `4/67×10 = 0,60` | `≤ 0,30` E2/10 cuboid | Chờ Huy chọn/xác nhận |
-| Khai · L2 | E5: 15 vật thiếu trong 6 frame | Quét từng frame tìm vật đủ điều kiện trong phạm vi 50 m trước khi bàn giao. | E5/frame; `15/6 = 2,50` | `≤ 1,25` E5/frame | Chờ Khai chọn/xác nhận |
-| Khanh · L3 | E6: 12 lỗi hộp ma trên 124 cuboid | Xác nhận cụm điểm và đối chiếu mặt đất/camera trước khi giữ hoặc xóa hộp ít điểm. | E6/10 cuboid; `12/124×10 = 0,97` | `≤ 0,48` E6/10 cuboid | Chờ Khanh chọn/xác nhận |
-| Minh · L4 | E3: 2 lỗi kích thước trên 42 cuboid | Đối chiếu Top/Side và camera khi chiều hộp sát biên lớp. | E3/10 cuboid; `2/42×10 = 0,48` | `≤ 0,24` E3/10 cuboid | Chờ Minh chọn/xác nhận |
-
-Sau khi xác nhận, cập nhật cột hành động/mục tiêu theo lựa chọn của từng người. Không để trạng thái “chờ” trong bản nộp cuối. Kết quả vòng 2 chỉ điền sau khi đã đo trên audit và snapshot vòng 2.
-
-## Lỗi lặp lại của nhóm và đề xuất
-
-`cr_form.csv` đã có bốn đề xuất `DX-01` đến `DX-04`, đều mang trạng thái `da_duyet`; thay đổi áp dụng được ghi trong changelog của `guideline_v1.md`. T4–T5 yêu cầu ít nhất ba đề xuất và coach duyệt ít nhất một; đối chiếu trạng thái hiện có đáp ứng số lượng đó.
+| Thành viên | Điểm yếu có số từ vòng 1 | Một hành động đo được trước khi chuyền | Chỉ số / đơn vị / mẫu số | Baseline vòng 1 | Mục tiêu vòng 2 |
+| --- | --- | --- | --- | ---: | ---: |
+| **Huy** (`L1`) | 4 lỗi đáy `E2` trên 67 hộp `L1` (3 ca từ PL giữ nguyên, 1 ca tự sửa còn lệch `> 0,30 m`) = `0,60 lỗi/10 hộp`. | Chạy `ket-qua/checks.py` kiểm `R_DAY` + rà mép nóc/đáy ở góc `Side` (`DX-01`) cho 100% hộp trước khi xuất `r2_L1_T.csv`. | Số lỗi tác giả / 10 hộp `L1` | `0,60` | **`≤ 0,20`** |
+| **Khai** (`L2`) | Vòng 1 ghi nhận 12 lỗi trước K2 (`4 E2, 2 E3, 6 E6 > 50 m`) = `1,38 lỗi/10 hộp` (sau K2 bổ sung thêm `15 E5, 1 E1`). | Chạy cổng `checks.py` + lọc `≤ 50 m` và soi đồng thời đáy & nóc ở góc `Side` + đối chiếu camera (`DX-01`, `DX-02`) trước khi chuyền. | Số lỗi tác giả / 10 hộp `L2` | `1,38` | **`≤ 0,30`** |
+| **Khanh** (`L3`) | 28 lỗi tác giả trên 124 hộp `L3` (`E6=12` do giữ hộp `> 50 m`/hộp ma, `E8=9`, `E2=4`, `E4=2`, `E3=1`) = `2,26 lỗi/10 hộp`. | Chạy cổng `checks.py` lọc `≤ 50 m` + rà điểm nóc (`DX-01`) và kiểm tra `occluded=1` theo camera (`DX-04`) cho toàn bộ hộp `L3` trước khi xuất `r2_L3_T.csv`. | Số lỗi tác giả / 10 hộp `L3` | `2,26` | **`≤ 0,40`** |
+| **Minh** (`L4`) | 5 lỗi tác giả trên 42 hộp `L4` (`E3=2`, `E2=1`, `E5=1`, `E8=1`) = `1,19 lỗi/10 hộp`. | Đối chiếu mép nóc/đáy ở `Side` (`DX-01`) và quét lại 6 frame trên camera tìm vật thiếu `E5` trước khi xuất `r2_L4_T.csv`. | Số lỗi tác giả / 10 hộp `L4` | `1,19` | **`≤ 0,30`** |

@@ -76,7 +76,7 @@ Không điền số hay tự nhận điểm yếu trước khi có audit. Mỗi 
 | --- | --- | --- | --- | --- | --- | --- |
 | Huy | Đã tổng hợp; ứng viên E2: 4/67 hộp | Chờ Huy tự chọn/xác nhận ở `member_report_v0.md` | Chờ Huy chốt chỉ số | Chưa đo | Chờ Huy chốt trước T6 | Chưa đo |
 | Khai | Vòng 1 có 12 lỗi tác giả trên 87 hộp L2 (4 E2, 2 E3, 6 E6 vượt 50 m) = 1,38 lỗi/10 hộp | Chạy cổng `checks.py` + lọc ≤ 50 m và soi đồng thời đáy & nóc ở góc Side trước khi chuyền (`DX-01`, `DX-02`) | Số lỗi tác giả / 10 hộp L2 | 1,38 | ≤ 0,30 | 0,21 (2 lỗi / 95 hộp; đạt 100% mục tiêu) |
-| Khanh | Đã tổng hợp; ứng viên E6: 12/124 hộp | Chờ Khanh tự chọn/xác nhận ở `member_report_v0.md` | Chờ Khanh chốt chỉ số | Chưa đo | Chờ Khanh chốt trước T6 | Chưa đo |
+| Khanh | Vòng 1 có 28 lỗi tác giả trên 124 hộp L3 (E6=12, E8=9, E2=4, E4=2, E3=1) = 2,26 lỗi/10 hộp | Chạy cổng `checks.py` lọc ≤ 50 m + rà mép nóc/đáy (`DX-01`) và `occluded=1` theo camera (`DX-04`) trước khi xuất `r2_L3_T.csv` | Số lỗi tác giả / 10 hộp L3 | 2,26 | ≤ 0,40 | Chờ kết quả vòng 2 |
 | Minh | Đã tổng hợp; ứng viên E3: 2/42 hộp | Chờ Minh tự chọn/xác nhận ở `member_report_v0.md` | Chờ Minh chốt chỉ số | Chưa đo | Chờ Minh chốt trước T6 | Chưa đo |
 
 Hai vòng dùng cùng định nghĩa, đơn vị và cơ sở so sánh, ví dụ số lỗi/10 hộp. Mục tiêu phải khác baseline. Mức đạt = `(kết quả vòng 2 − baseline) / (mục tiêu − baseline)`, chặn trong [0,1]; điểm cải thiện nhóm = 7 × trung bình mức đạt của cả 4 người. Giữ nguyên, xấu đi hoặc thiếu số đo so sánh được thì thành viên đó đạt 0 ở mục này.
