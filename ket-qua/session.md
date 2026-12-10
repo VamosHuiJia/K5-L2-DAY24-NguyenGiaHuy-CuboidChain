@@ -41,8 +41,6 @@
 - Task ở máy tác giả; K1/K2 sang máy đó để kiểm theo quy định lab.
 - L4 (2026-12-10): task 45 `D14-DAY24-N15-L4-A`, 6 frame; pre-label PointPillars với `best_config.json` Day 14 của Minh (score_thr 0,3, range 50 m) → 158 hộp (Car 101, Cyclist 47, Pedestrian 10); `snapshots/r0_L4.csv` xuất trước khi sửa. Cấu hình mặc định cho 243 hộp; chờ nhóm xác nhận cấu hình chung ở T2.
 - L4 lượt T: `snapshots/r1_L4_T.csv` = 42 hộp (giữ 22, sửa 14, xóa 122, thêm 6; chi phí sửa 49,6 so với vẽ từ đầu 42). Trong lượt T, 8 hộp Car bị `R_DAY` gắn cờ E2 (lơ lửng +0,31…+0,74 m) được hạ đáy về mặt đất ước tính của `checks_starter.ground_z` bằng script, và 1 hộp nghiêng được đưa về rx = ry = 0 (R-K5-04); xóa 1 hộp trùng xe ghi dữ liệu (cách LiDAR 0,4 m). Còn 1 cờ E3 (`18361`, Cyclist dài 1,24 m) để K1 xem camera.
-- L3 lượt K1 (Minh, 2026-12-10): Khánh không mở CVAT task 44 cho K1, nên K1 sửa trực tiếp trên snapshot: `snapshots/r1_L3_T.csv` (124 hộp) → `snapshots/r1_L3_K1.csv` (115 hộp). Đã hạ/nâng đáy 20 hộp E2 về mặt đất ước tính của `checks_starter.ground_z` và xóa 9 hộp E6 ngoài 50 m. Chưa sửa 7 dòng: 7165, 7294, 7295 (mặt đất ước tính bất thường, nghi cờ nhầm), E3 7163 và E4 7130, 7139, 7239 (cần camera). `checks_starter` trên `r1_L3_K1.csv` còn đúng 4 cờ đó. Task 44 trong CVAT vẫn là bản lượt T; nếu K2 cần sửa trong CVAT thì phải nạp lại theo `r1_L3_K1.csv`.
-
 ## Chuẩn bị L1 của Huy
 
 - CVAT: 2.84.0; SDK: 2.84.0. `pp_selftest.py --data <Data-VF>` trong môi trường Day 14 đã báo `TẤT CẢ OK`.
