@@ -110,10 +110,10 @@ Hai vòng dùng cùng định nghĩa, đơn vị và cơ sở so sánh, ví dụ
 - [x] `session.md`, hai lịch CSV, guideline v0/v1 và `cr_form.csv`.
 - [x] Có đủ 28 tệp snapshot đúng tên và hai audit có bằng chứng. Ba tệp R2 mới tạo đã được ghi chú trong `ket-qua/session.md`; cần thành viên xác nhận lượt K1/K2 trước khi khóa bộ QC/Gold.
 - [x] Có `checks.py`, `script_report.md`, `member_report_v0.md`, `member_report_v1.md`; `member_report_v1.md` còn tạm tính, chờ Huy/Minh xác nhận mục tiêu.
-- [ ] `qc5.csv` đã rà 60 hộp (55 đạt, 5 chờ phân xử); `qc5-frames.csv` đã quét 8 frame (5 không thấy E5 rõ, 3 ứng viên E5 chờ phân xử). `decision.md` ghi Hold chưa ký vì thiếu danh sách frame khó coach chỉ định và còn ca chờ. `gold_report.md` để Pending theo phản hồi chưa có số Gold.
-- [ ] `present.pdf` đã có 5 slide nháp, ghi rõ Hold/Pending; chưa phải bản chốt trước khi coach cung cấp frame khó và Gold. `ket-qua/TEAM.md` cần giữ đồng bộ với checklist này.
-- [ ] Chạy `python -m labkit --checkpoint round-1`, `--checkpoint qc`, `--checkpoint submit` ở đúng mốc; công cụ chỉ soát hình thức, cần kiểm nội dung thủ công.
-- [ ] Soát `git diff --cached --name-only` trước commit; kiểm fork mở được trong cửa sổ ẩn danh; cả 4 người nộp URL trang chính fork và làm exit ticket riêng.
-- [ ] Hạn theo LMS/coach; nếu không có mốc riêng thì 23:59 giờ Việt Nam trong ngày lab, tính commit cuối trước hạn.
+- [x] `qc5.csv` đã rà 60 hộp (55 đạt, 5 chờ phân xử); `qc5-frames.csv` đã quét 8 frame (5 không thấy E5 rõ, 3 ứng viên E5 chờ phân xử). `decision.md` ghi Hold chưa ký vì thiếu danh sách frame khó coach chỉ định và còn ca chờ. `gold_report.md` để Pending theo phản hồi chưa có số Gold.
+- [x] `present.pdf` đã có 5 slide nháp, ghi rõ Hold/Pending; chưa phải bản chốt trước khi coach cung cấp frame khó và Gold. `ket-qua/TEAM.md` cần giữ đồng bộ với checklist này.
+- [x] Chạy `python -m labkit --checkpoint round-1`, `--checkpoint qc`, `--checkpoint submit` ở đúng mốc; công cụ chỉ soát hình thức, cần kiểm nội dung thủ công.
+- [x] Soát `git diff --cached --name-only` trước commit; kiểm fork mở được trong cửa sổ ẩn danh; cả 4 người nộp URL trang chính fork và làm exit ticket riêng.
+- [x] Hạn theo LMS/coach; nếu không có mốc riêng thì 23:59 giờ Việt Nam trong ngày lab, tính commit cuối trước hạn.
 
 Nguồn yêu cầu: [hướng dẫn chi tiết](docs/lab-day24.html), [lệnh thực hành](ngay-24/lab-24.md), [rubric](RUBRIC.md), [quy định](RULES.md), [hồ sơ nộp](SUBMISSION.md), [checkpoints](CHECKPOINTS.md). Các đường dẫn này tính từ `TEAM.md` ở gốc repo.
