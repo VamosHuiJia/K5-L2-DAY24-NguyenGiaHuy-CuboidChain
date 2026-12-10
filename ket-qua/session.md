@@ -21,8 +21,8 @@
 | Phần | Frame | T | K1 | K2 | Task ID |
 | --- | --- | --- | --- | --- | --- |
 | L1 | s02f46 s01f05 s05f26 s01f18 s02f20 s03f02 | Huy | Khai | Khanh | Chưa tạo |
-| L2 | s01f08 s01f28 s02f15 s04f08 s01f59 s03f53 | Khai | Khanh | Minh | Chưa tạo |
-| L3 | s04f58 s04f02 s03f23 s04f20 s03f14 s03f56 | Khanh | Minh | Huy | Chưa tạo |
+| L2 | s01f08 s01f28 s02f15 s04f08 s01f59 s03f53 | Khai | Khanh | Minh | 47 |
+| L3 | s04f58 s04f02 s03f23 s04f20 s03f14 s03f56 | Khanh | Minh | Huy | 44 |
 | L4 | s02f57 s02f45 s04f01 s03f40 s02f54 s03f36 | Minh | Huy | Khai | 45 (máy Minh, CVAT 2.83.0) |
 
 ## Vòng 2
