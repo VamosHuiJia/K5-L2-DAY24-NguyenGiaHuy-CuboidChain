@@ -3,8 +3,9 @@
 - Tên nhóm/repo: `K5-L2-DAY24-NguyenGiaHuy-CuboidChain`.
 - Khóa / Level: K5 / L2. Mã lớp chi tiết: chờ xác nhận.
 - Lead: Nguyễn Gia Huy.
-- Mã nhóm và SEED do coach cấp: chờ nhận; ghi vào `ket-qua/session.md` khi có.
-- Trạng thái: đã lập phân công; chưa có kết quả gán nhãn, audit hay QC để xác nhận hoàn thành.
+- Mã nhóm: **N15**. SEED chọn frame: **15**, lấy từ hai số cuối MSSV `2A202603215` của Nguyễn Gia Huy theo chỉ định của lead.
+- Nguồn phân frame: nhóm tự chọn từ Data-VF theo yêu cầu của lead; không ghi là danh sách do coach cấp. Dấu vết chọn nằm trong `ket-qua/session.md`.
+- Trạng thái: đã chốt mã nhóm, SEED, 24 frame và lịch kiểm hai vòng; chưa tạo task Day 24, gán nhãn, audit hay QC.
 
 ## 1. Thành viên và trách nhiệm chính
 
@@ -19,14 +20,14 @@ Vai phụ trách không thay thế việc gán và kiểm. Mỗi người đều
 
 ## 2. Phần việc và lịch kiểm chéo
 
-Nhóm nhận đúng **24 frame do coach cấp**, chia 4 phần L1–L4, mỗi phần 6 frame khác nhau. Chưa tự chọn mã frame từ ZIP. T là tác giả; K1 và K2 là hai người kiểm khác nhau, không trùng T. Task ở máy tác giả; người kiểm sang máy đó, không chuyển task.
+Theo chỉ định của lead, nhóm tự chọn **24 frame khác nhau** từ 300 frame Data-VF bằng Python `random.Random(15).sample(population, 24)`. Population xếp sequence_01…05, rồi BIN theo tên tăng dần trong từng sequence; mã frame dùng chỉ số từ 0 theo công cụ lab. Giữ nguyên thứ tự lấy mẫu và chia liên tiếp 6 frame cho L1–L4. T là tác giả; K1 và K2 là hai người kiểm khác nhau, không trùng T. Task ở máy tác giả; người kiểm sang máy đó, không chuyển task.
 
 | Phần việc | T / máy giữ task | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 | Frame |
 | --- | --- | --- | --- | --- | --- | --- |
-| L1 | Huy | Khai | Khanh | Khanh | Khai | 6 frame đầu trong danh sách coach |
-| L2 | Khai | Khanh | Minh | Minh | Khanh | 6 frame tiếp theo |
-| L3 | Khanh | Minh | Huy | Huy | Minh | 6 frame tiếp theo |
-| L4 | Minh | Huy | Khai | Khai | Huy | 6 frame cuối |
+| L1 | Huy | Khai | Khanh | Khanh | Khai | `s02f46` `s01f05` `s05f26` `s01f18` `s02f20` `s03f02` |
+| L2 | Khai | Khanh | Minh | Minh | Khanh | `s01f08` `s01f28` `s02f15` `s04f08` `s01f59` `s03f53` |
+| L3 | Khanh | Minh | Huy | Huy | Minh | `s04f58` `s04f02` `s03f23` `s04f20` `s03f14` `s03f56` |
+| L4 | Minh | Huy | Khai | Khai | Huy | `s02f57` `s02f45` `s04f01` `s03f40` `s02f54` `s03f36` |
 
 Vòng 2 giữ tác giả và frame, đổi chỗ K1/K2. Thứ tự thành viên trong hai lệnh phải giống nhau:
 
@@ -35,7 +36,9 @@ python scripts/session.py local/frames.txt Huy Khai Khanh Minh --out ket-qua/sch
 python scripts/session.py local/frames.txt Huy Khai Khanh Minh --round 2 --out ket-qua/schedule_r2.csv
 ```
 
-Chỉ chạy sau khi nhận danh sách thật. Ghi SHA256 do lệnh in ra, SEED, task ID, máy giữ task và hai lịch vào `session.md`. SEED của phiên do coach cấp và seed lấy mẫu QC phải được ghi rõ mục đích.
+Đã lưu danh sách thật tại `local/frames.txt`, 4 danh sách con tại `local/frames_L1.txt`…`local/frames_L4.txt`, và tạo hai lịch trong `ket-qua/`. SHA256 danh sách frame: `32c6b632eeed4e16ba250c8f400a86093334c2e6d532ff4e0a7923d9597d6fb2`. `session.md` lưu cách chọn, hai lịch và các task ID còn chờ tạo. SEED 15 hiện chỉ dùng chọn frame; seed lấy mẫu QC sẽ được ghi riêng khi nghiệm thu.
+
+Căn cứ: `docs/lab-day24.html`, mục 3 và mục 7 yêu cầu 6 frame/người, vai T/K1/K2 và dấu vết phiên; `ngay-24/lab-24.md`, mục T1–T3 hướng dẫn tạo lịch, vòng 2 đổi K1/K2. Việc tự chọn mã nhóm/SEED/frame là chỉ định của lead trong chat, thay cho nguồn danh sách coach trong tài liệu gốc.
 
 ## 3. Phân công sản phẩm theo chặng
 
@@ -95,9 +98,9 @@ Hai vòng dùng cùng định nghĩa, đơn vị và cơ sở so sánh, ví dụ
 ## 6. Dữ liệu, phụ thuộc và việc còn chờ
 
 - ZIP nguồn đã tìm thấy: `C:\Users\Admin\Downloads\Data-VF.zip` (602.346.287 byte). Danh mục ZIP có 5 sequence, mỗi sequence 60 BIN, 7 camera ×60 ảnh và 1 `calib.json`: tổng 300 BIN, 2.100 JPG, 5 JSON. Đây là kiểm danh mục, chưa xác nhận nội dung/calibration.
-- Cả 2.405 tệp có cờ mã hóa: cần mật khẩu coach cấp để giải nén. Chưa giải nén hay đọc nội dung dữ liệu. Sau giải nén, truyền thư mục trực tiếp chứa `sequence_01`…`sequence_05` cho `--data-vf`, không truyền đường dẫn ZIP.
-- Cần môi trường/repo Day 14 để tạo task và chạy PointPillars; repo Day 24 không thay thế các script đó. Python ≥3.11, CVAT 2.x từ 2.83, SDK cùng nhánh major/minor; kiểm setup theo README trước khi tạo task. Chưa kiểm thực tế môi trường/CVAT của từng máy.
-- Chờ coach cấp: mã nhóm, SEED, danh sách 24 frame đúng thứ tự, frame khó, mật khẩu ZIP, đơn đổi yêu cầu/duyệt CR, Gold cuối buổi và hạn nộp cụ thể.
+- Lead đã giải nén dữ liệu vào `Data-VF/` ở gốc repo. Đã kiểm tra trực tiếp đủ 5 sequence, 300 BIN, 2.100 JPG và 5 `calib.json`; không có BIN rỗng hoặc sai bội số 16 byte. Chưa xác nhận độ khớp camera–LiDAR/calibration. Truyền `Data-VF/` cho `--data-vf`, không truyền ZIP.
+- Cần môi trường/repo Day 14 để tạo task và chạy PointPillars; repo Day 24 không thay thế các script đó. Trên máy Huy đã kiểm Python 3.11.9, nâng CVAT lên 2.84.0 và cài SDK 2.84.0 trong `.venv`; SDK đọc được phiên bản server, kiểm starter với Data-VF đạt. Chưa kiểm đăng nhập/API task bằng tài khoản, môi trường Day 14 hay máy của 3 thành viên còn lại. Căn cứ môi trường: `README.md`, mục Chuẩn bị nếu làm thực hành CVAT.
+- Đã chốt N15 / SEED 15 / 24 frame theo chỉ định của lead. Còn chờ xác nhận frame khó, đơn đổi yêu cầu/duyệt CR, Gold cuối buổi và hạn nộp cụ thể. Không tự nhận frame đã chọn là frame khó do coach chỉ định.
 - Fork Public chỉ chứa hồ sơ được phép. Không commit ZIP, BIN/PCD, camera, BEV, ảnh chụp CVAT, Gold thô hay thông tin đăng nhập. PDF chỉ dùng bảng/biểu đồ/sơ đồ. Dữ liệu giữ ở `data/` hoặc ngoài repo, nháp riêng ở `local/`.
 
 ## 7. Checklist bàn giao
