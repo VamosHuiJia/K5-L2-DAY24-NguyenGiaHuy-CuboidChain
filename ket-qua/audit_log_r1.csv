@@ -62,3 +62,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s04f20,7313,Car,Khanh,Minh,2,E6,chinh,1,T,R-K5-01: ngoai pham vi 50m (dist=51.10m); can xoa [K1 phat hien bang script; da sua tren snapshot r1_L3_K1]
 1,L3,s04f58,7316,Bus,Khanh,Minh,2,E6,chinh,1,T,R-K5-01: ngoai pham vi 50m (dist=68.84m); can xoa [K1 phat hien bang script; da sua tren snapshot r1_L3_K1]
 1,L3,s04f58,7317,Car,Khanh,Minh,2,E6,chinh,1,T,R-K5-01: ngoai pham vi 50m (dist=77.91m); can xoa [K1 phat hien bang script; da sua tren snapshot r1_L3_K1]
+1,L4,s03f40,18361,Cyclist,Minh,Huy,2,E3,chinh,1,T,"R-K5-05: l=1.24m nho hon khoang Cyclist [1.36, 4.03]m; kiem tra cam09+Top xac nhan la Cyclist, da keo dai l=1.70m"
+1,L4,s04f01,18340,Car,Minh,Huy,2,E8,nhe,1,T,R-K5-02: xe bi bui cay che khuat >20% tren cam05 nhung occluded=0; da bat occluded=1
+1,L4,s04f01,18362,Car,Minh,Huy,2,E5,nang,1,T,"R-K5-01: bo sot xe sedan bac trong <=30m (d=13.0m, 751 diem, ro tren cam01/cam03; bi xoa nham tu r0_id=18331); da them hop moi id=18362"
