@@ -65,3 +65,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L4,s03f40,18361,Cyclist,Minh,Huy,2,E3,chinh,1,T,"R-K5-05: l=1.24m nho hon khoang Cyclist [1.36, 4.03]m; kiem tra cam09+Top xac nhan la Cyclist, da keo dai l=1.70m"
 1,L4,s04f01,18340,Car,Minh,Huy,2,E8,nhe,1,T,R-K5-02: xe bi bui cay che khuat >20% tren cam05 nhung occluded=0; da bat occluded=1
 1,L4,s04f01,18362,Car,Minh,Huy,2,E5,nang,1,T,"R-K5-01: bo sot xe sedan bac trong <=30m (d=13.0m, 751 diem, ro tren cam01/cam03; bi xoa nham tu r0_id=18331); da them hop moi id=18362"
+1,L4,s04f01,18340,Car,Minh,Khai,3,E3,chinh,1,K1,"R-K5-05: K1 ha day xuong -2.22m nhung giu h=1.57m lam cat noc xe (z_pts len toi -0.42m); da tang h=1.85m"
+1,L4,s02f45,18198,Car,Minh,Khai,3,E2,chinh,1,T,"R-K5-04: day hop -2.21m chim duoi mat duong (-1.85m) va cat noc xe ~0.25m; da nang z +0.32m"
+1,L4,s04f01,18343,Car,Minh,Khai,3,E3,chinh,1,T,"R-K5-05: h=1.51m (top=-0.33m) cat mat phan noc xe (z_pts len toi -0.12m); da tang h=1.75m"
