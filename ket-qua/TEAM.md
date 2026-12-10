@@ -74,10 +74,10 @@ Không điền số hay tự nhận điểm yếu trước khi có audit. Mỗi 
 
 | Thành viên | Điểm yếu có số từ vòng 1 | Một hành động đo được | Chỉ số / đơn vị / mẫu số | Baseline vòng 1 | Mục tiêu vòng 2 | Kết quả vòng 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Huy | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
-| Khai | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
-| Khanh | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
-| Minh | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+| Huy | Đã tổng hợp; ứng viên E2: 4/67 hộp | Chờ Huy tự chọn/xác nhận ở `member_report_v0.md` | Chờ Huy chốt chỉ số | Chưa đo | Chờ Huy chốt trước T6 | Chưa đo |
+| Khai | Đã tổng hợp; ứng viên E5: 15/6 frame | Chờ Khai tự chọn/xác nhận ở `member_report_v0.md` | Chờ Khai chốt chỉ số | Chưa đo | Chờ Khai chốt trước T6 | Chưa đo |
+| Khanh | Đã tổng hợp; ứng viên E6: 12/124 hộp | Chờ Khanh tự chọn/xác nhận ở `member_report_v0.md` | Chờ Khanh chốt chỉ số | Chưa đo | Chờ Khanh chốt trước T6 | Chưa đo |
+| Minh | Đã tổng hợp; ứng viên E3: 2/42 hộp | Chờ Minh tự chọn/xác nhận ở `member_report_v0.md` | Chờ Minh chốt chỉ số | Chưa đo | Chờ Minh chốt trước T6 | Chưa đo |
 
 Hai vòng dùng cùng định nghĩa, đơn vị và cơ sở so sánh, ví dụ số lỗi/10 hộp. Mục tiêu phải khác baseline. Mức đạt = `(kết quả vòng 2 − baseline) / (mục tiêu − baseline)`, chặn trong [0,1]; điểm cải thiện nhóm = 7 × trung bình mức đạt của cả 4 người. Giữ nguyên, xấu đi hoặc thiếu số đo so sánh được thì thành viên đó đạt 0 ở mục này.
 
