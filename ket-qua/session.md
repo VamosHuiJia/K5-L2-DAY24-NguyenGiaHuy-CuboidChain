@@ -23,7 +23,7 @@
 | L1 | s02f46 s01f05 s05f26 s01f18 s02f20 s03f02 | Huy | Khai | Khanh | Chưa tạo |
 | L2 | s01f08 s01f28 s02f15 s04f08 s01f59 s03f53 | Khai | Khanh | Minh | Chưa tạo |
 | L3 | s04f58 s04f02 s03f23 s04f20 s03f14 s03f56 | Khanh | Minh | Huy | Chưa tạo |
-| L4 | s02f57 s02f45 s04f01 s03f40 s02f54 s03f36 | Minh | Huy | Khai | Chưa tạo |
+| L4 | s02f57 s02f45 s04f01 s03f40 s02f54 s03f36 | Minh | Huy | Khai | 45 (máy Minh, CVAT 2.83.0) |
 
 ## Vòng 2
 
@@ -40,3 +40,4 @@
 - Chưa chỉ định frame khó, chưa có snapshot hay kết quả QC/Gold.
 - Task ở máy tác giả; K1/K2 sang máy đó để kiểm theo quy định lab.
 - Cập nhật task ID sau khi tạo đúng 6 frame và kiểm camera.
+- L4 (2026-12-10): task 45 `D14-DAY24-N15-L4-A`, 6 frame; pre-label PointPillars với `best_config.json` Day 14 của Minh (score_thr 0,3, range 50 m) → 158 hộp (Car 101, Cyclist 47, Pedestrian 10); `snapshots/r0_L4.csv` xuất trước khi sửa. Cấu hình mặc định cho 243 hộp; chờ nhóm xác nhận cấu hình chung ở T2.
