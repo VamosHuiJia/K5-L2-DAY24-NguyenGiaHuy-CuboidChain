@@ -5,7 +5,7 @@
 - Lead: Nguyễn Gia Huy.
 - Mã nhóm: **N15**. SEED chọn frame: **15**, lấy từ hai số cuối MSSV `2A202603215` của Nguyễn Gia Huy theo chỉ định của lead.
 - Nguồn phân frame: nhóm tự chọn từ Data-VF theo yêu cầu của lead; không ghi là danh sách do coach cấp. Dấu vết chọn nằm trong `ket-qua/session.md`.
-- Trạng thái: đã chốt mã nhóm, SEED, 24 frame và lịch kiểm hai vòng; chưa tạo task Day 24, gán nhãn, audit hay QC.
+- Trạng thái: vòng 1 có đủ 16 snapshot và vòng 2 có 12/12 tệp T/K1/K2. QC5 đã có mẫu 60 hộp và quét 8 frame; quyết định đang **Hold** do thiếu frame khó coach chỉ định và còn hộp/frame chờ phân xử. Hai K2 L3/L4 trùng K1, cần xác nhận lượt kiểm trước khi khóa v1. Gold đang Pending; `present.pdf` là bản nháp.
 
 ## 1. Thành viên và trách nhiệm chính
 
@@ -70,14 +70,16 @@ Ba luật trên là hướng phân công, chưa phải kết quả đã triển 
 
 ### Chốt mục tiêu cá nhân trước vòng 2
 
-Không điền số hay tự nhận điểm yếu trước khi có audit. Mỗi người hoàn thiện đúng một dòng sau vòng 1:
+Audit vòng 1 và audit vòng 2 đã có. Theo yêu cầu của lead, các mục tiêu đã đề xuất cho Huy và Minh được dùng để hoàn thiện bảng; không ghi đây là xác nhận cá nhân của hai thành viên. Tỷ lệ được chuẩn hóa theo 10 hộp của snapshot T từng vòng.
 
 | Thành viên | Điểm yếu có số từ vòng 1 | Một hành động đo được | Chỉ số / đơn vị / mẫu số | Baseline vòng 1 | Mục tiêu vòng 2 | Kết quả vòng 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Huy | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+| Huy | L1 có 4 lỗi đáy E2 trên 67 hộp = 0,60 lỗi E2/10 hộp (`4/67×10`) | Chạy `checks.py` (R_DAY) và rà đáy/mặt đường cùng mép nóc ở Side trên 100% hộp L1 trước khi chuyền (`DX-01`, T6) | Lỗi E2 đã audit / 10 hộp L1 trong snapshot T | 0,60 | ≤ 0,20 | 0,00 (`0/66×10`); đạt mục tiêu 100% |
 | Khai | Vòng 1 có 12 lỗi tác giả trên 87 hộp L2 (4 E2, 2 E3, 6 E6 vượt 50 m) = 1,38 lỗi/10 hộp | Chạy cổng `checks.py` + lọc ≤ 50 m và soi đồng thời đáy & nóc ở góc Side trước khi chuyền (`DX-01`, `DX-02`) | Số lỗi tác giả / 10 hộp L2 | 1,38 | ≤ 0,30 | 0,21 (2 lỗi / 95 hộp; đạt 100% mục tiêu) |
-| Khanh | Vòng 1 có 28 lỗi tác giả trên 124 hộp L3 (E6=12, E8=9, E2=4, E4=2, E3=1) = 2,26 lỗi/10 hộp | Chạy cổng `checks.py` lọc ≤ 50 m + rà mép nóc/đáy (`DX-01`) và `occluded=1` theo camera (`DX-04`) trước khi xuất `r2_L3_T.csv` | Số lỗi tác giả / 10 hộp L3 | 2,26 | ≤ 0,40 | Chờ kết quả vòng 2 |
-| Minh | Chờ audit | Chờ chốt ở T5 | Chờ chốt | Chưa đo | Chốt trước T6 | Chưa đo |
+| Khanh | Vòng 1 có 28 lỗi tác giả trên 124 hộp L3 (E6=12, E8=9, E2=4, E4=2, E3=1) = 2,26 lỗi/10 hộp | Chạy cổng `checks.py` lọc ≤ 50 m + rà mép nóc/đáy (`DX-01`) và `occluded=1` theo camera (`DX-04`) trước khi xuất `r2_L3_T.csv` | Số lỗi tác giả / 10 hộp L3 | 2,26 | ≤ 0,40 | 0,36 (4 lỗi / 110 hộp; đạt 100% mục tiêu, số đo tạm tính) |
+| Minh | L4 có 5 lỗi tác giả trên 42 hộp = 1,19 lỗi/10 hộp; trong đó E3=2/42 hộp (`0,48 E3/10`) | Chạy `checks.py`; rà kích thước/nóc ở Side/Top và quét camera đủ 6 frame L4 để tìm vật thiếu trước khi xuất snapshot (`DX-01`, `DX-03`, T4/T6/T7) | Tổng lỗi tác giả đã audit / 10 hộp L4 trong snapshot T | 1,19 | ≤ 0,30 | 0,47 (`2/43×10`); đạt 81,5% mức cải thiện, chưa chạm mục tiêu |
+
+Nguồn số liệu: `member_report_v0.md`, `member_report_v1.md`, `audit_report_r1.json`, hai audit log và snapshot `r1_L<n>_T.csv` / `r2_L<n>_T.csv`. Căn cứ quy trình: `../docs/lab-day24.html`, T4/T6/T7; `../ngay-24/lab-24.md`, T4–T7; `../RUBRIC.md`, Cách tính 7 điểm cải thiện.
 
 Hai vòng dùng cùng định nghĩa, đơn vị và cơ sở so sánh, ví dụ số lỗi/10 hộp. Mục tiêu phải khác baseline. Mức đạt = `(kết quả vòng 2 − baseline) / (mục tiêu − baseline)`, chặn trong [0,1]; điểm cải thiện nhóm = 7 × trung bình mức đạt của cả 4 người. Giữ nguyên, xấu đi hoặc thiếu số đo so sánh được thì thành viên đó đạt 0 ở mục này.
 

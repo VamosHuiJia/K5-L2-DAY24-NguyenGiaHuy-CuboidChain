@@ -1,11 +1,12 @@
 """Flag cuboids for review using a local VF point cloud and a snapshot CSV.
 
-Nhóm N15 · 6 luật kiểm tự động:
+Nhóm N15 · 7 luật kiểm tự động:
   - R_DAY     (E2): đáy hộp lệch mặt đất > 0,30 m (starter)
   - R_SIZE    (E3): kích thước (l, w, h) ngoài khoảng chuẩn ±15% (starter)
   - R_PTS     (E6): ít hơn 5 điểm LiDAR trong hộp (starter)
+  - R_RANGE   (E6): tâm hộp vượt phạm vi ngang 50 m (R-K5-01)
   - R_GHOST   (E6): hộp chưa bật occluded, < 30 điểm và ≥ 80% điểm nằm sát mặt đất (Minh)
-  - R_OVERLAP (E6): hai hộp giao trục Z với BEV-IoU ≥ 0,25 (Khanh)
+  - R_OVERLAP (E6): hai hộp giao trục Z với BEV-IoU ≥ 0,30 (Khanh)
   - R_YAW     (E1): trục chính PCA cụm điểm lệch yaw > 30° mod 180° trên xe thuôn rõ (Khai)
 """
 
@@ -32,7 +33,7 @@ GHOST_MAX_POINTS = 30
 GHOST_GROUND_BAND = 0.25
 GHOST_GROUND_SHARE = 0.8
 
-OVERLAP_IOU_THR = 0.25
+OVERLAP_IOU_THR = 0.30
 OVERLAP_SEARCH_RADIUS = 12.0
 
 YAW_CLASSES = {"Car", "Truck", "Bus"}
@@ -93,6 +94,11 @@ def rule_size(box, ctx):
 
 def rule_pts(box, ctx):
     return ["E6"] if len(ctx.points_in_box(box)) < 5 else []
+
+
+def rule_range(box, ctx):
+    """R-K5-01: flag cuboids whose horizontal center lies outside the 50 m scope."""
+    return ["E6"] if math.hypot(box["x"], box["y"]) > 50 else []
 
 
 def rule_ghost(box, ctx):
@@ -216,9 +222,8 @@ def load_snapshot(path):
                     or row["occluded"] not in {"0", "1"}):
                 raise ValueError(f"{path}:{reader.line_num}: hộp không hợp lệ hoặc trùng ID")
             seen.add(key)
-            if math.hypot(box["x"], box["y"]) <= 50:
-                boxes.setdefault(f, []).append(dict(box, frame=f, id=ident, cls=row["class"],
-                                                    occluded=row["occluded"] == "1"))
+            boxes.setdefault(f, []).append(dict(box, frame=f, id=ident, cls=row["class"],
+                                                occluded=row["occluded"] == "1"))
     return boxes
 
 

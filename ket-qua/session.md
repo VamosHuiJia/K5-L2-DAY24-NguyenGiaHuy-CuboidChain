@@ -8,7 +8,7 @@
 - Cách chọn: tạo population gồm `s01f00`…`s01f59`, rồi sequence 02…05; dùng `random.Random(15).sample(population, 24)`; giữ nguyên thứ tự, chia 6 mã liên tiếp/phần.
 - Mỗi chỉ số frame là vị trí từ 0 trong danh sách BIN xếp theo tên tăng dần, khớp cách đọc của `scripts/checks_starter.py`.
 - SHA256: `32c6b632eeed4e16ba250c8f400a86093334c2e6d532ff4e0a7923d9597d6fb2`, tính trên 24 dòng UTF-8/LF, có LF cuối.
-- SEED lấy mẫu QC: chưa chốt, ghi riêng khi tới T7.
+- SEED lấy mẫu QC: `2415` (2415 = SEED nhóm 15 + hai số cuối MSSV lead 15), dùng khi tạo mẫu từ snapshot K2 hiện có.
 
 ## Căn cứ yêu cầu
 
@@ -37,7 +37,13 @@
 ## Trạng thái và việc còn chờ
 
 - Đã chọn frame và tạo hai lịch; cả 4 phần việc đã tạo task (L1 84, L2 47, L3 44, L4 45) và nạp pre-label.
-- Chưa chỉ định frame khó. Đã có snapshot gốc `snapshots/r0_L1.csv`; chưa có snapshot sau lượt T/K1/K2 hay kết quả QC/Gold.
+- Vòng 1 hiện có 16 snapshot: bốn `r0_L<n>.csv` và đủ 12 snapshot `r1_T/K1/K2`; `audit_log_r1.csv`, `audit_report_r1.json` và báo cáo đo script đã có. Checkpoint `round-1` đạt cấu trúc.
+- Vòng 2 hiện đủ 12/12 snapshot T/K1/K2. `r2_L3_T.csv`, `r2_L3_K1.csv`, `r2_L3_K2.csv` có 110 hộp; `r2_L4_T.csv`, `r2_L4_K1.csv`, `r2_L4_K2.csv` có 43 hộp. `r2_L3_K1.csv` được tạo từ T với bốn sửa E2 đáy (s04f02 IDs 7227, 7231; s04f20 IDs 7252, 7255). `r2_L3_K2.csv` giống hệt K1; `r2_L4_K2.csv` giống hệt K1. Đây là các tệp đã chuẩn bị, chưa phải bằng chứng độc lập rằng thành viên đã thực hiện đủ lượt chuyền.
+- `audit_log_r2.csv` có 11 dòng, đủ các cột theo mẫu và có bằng chứng; bốn dòng L3 ghi `co_bi_script_co=1`, có chú thích Huy rà soát với AI hỗ trợ theo coach cho phép. Các dòng cũ giữ giá trị đã có. Căn cứ mẫu nhật ký và cổng trước khi chuyền: `../docs/lab-day24.html`, T6 và mục 8.2; `../ngay-24/lab-24.md`, mục T4–T6.
+- Đã đo hậu kiểm vòng 2 trên 8 snapshot T/K1 (không đo K2): 16 cờ, 4 khớp audit, recall `4/11=0,364`, precision tối thiểu `4/16=0,25`. Còn 12 cờ chưa khớp; riêng `s03f23` ID 7165 (`R_YAW/E1`) ở L3 đã xem nhưng giữ nguyên vì cụm điểm thưa/che khuất chưa đủ kết luận hướng; các cờ chưa khớp còn lại cần người kiểm phân loại. Đo hậu kiểm không chứng minh cổng đã chạy trước mọi lần chuyền.
+- Đã rút mẫu QC từ các tệp `r2_L<n>_K2.csv` hiện có với seed `2415`: 60 hộp, 15 mỗi phần, có 4 Truck/Bus và 18 hộp trong dải trên 30 đến 50 m. Đã rà 60 ứng viên theo BEV/Side và đối chiếu camera khi cần; 55 hộp ghi `dat`, 5 hộp thưa điểm còn `chua_phan_xu` (Q08, Q22, Q26, Q40, Q44), chưa tính là lỗi đã xác minh. Minh là QA lead được phân công; nhóm xác nhận thực hiện QC theo phân công này.
+- Đã quét 8 frame đã chọn (2/phần) trên 7 camera cùng overlay: 5 frame không có E5 rõ; 3 frame có ứng viên E5 chờ đối chiếu CVAT/phạm vi (L2 `s01f28`, L2 `s03f53`, L3 `s03f23`). Không ghi ứng viên thành lỗi đã xác minh. Chưa nhận danh sách frame khó do coach chỉ định, nên chưa đủ hạn ngạch ≥6 cuboid ở frame khó. `decision.md` ghi **Hold**, chưa ký nghiệm thu. Căn cứ: `../docs/lab-day24.html`, T7 và mục 8.5; `../ngay-24/lab-24.md`, T7–T9; `../SUBMISSION.md`, mốc QC 5.
+- Chưa có Gold do coach công bố; `gold_report.md` để Pending, không tự điền số. `present.pdf` là bản 5 slide trạng thái Hold/Pending. Hai snapshot `r2_L3_K2.csv`, `r2_L4_K2.csv` hiện trùng K1 theo byte; cần xác nhận nguồn gốc lượt K2 trước khi khóa v1. `member_report_v1.md` đang là số đo tạm tính.
 - Task ở máy tác giả; K1/K2 sang máy đó để kiểm theo quy định lab.
 - L4 (2026-12-10): task 45 `D14-DAY24-N15-L4-A`, 6 frame; pre-label PointPillars với `best_config.json` Day 14 của Minh (score_thr 0,3, range 50 m) → 158 hộp (Car 101, Cyclist 47, Pedestrian 10); `snapshots/r0_L4.csv` xuất trước khi sửa. Cấu hình mặc định cho 243 hộp; chờ nhóm xác nhận cấu hình chung ở T2.
 - L4 lượt T: `snapshots/r1_L4_T.csv` = 42 hộp (giữ 22, sửa 14, xóa 122, thêm 6; chi phí sửa 49,6 so với vẽ từ đầu 42). Trong lượt T, 8 hộp Car bị `R_DAY` gắn cờ E2 (lơ lửng +0,31…+0,74 m) được hạ đáy về mặt đất ước tính của `checks_starter.ground_z` bằng script, và 1 hộp nghiêng được đưa về rx = ry = 0 (R-K5-04); xóa 1 hộp trùng xe ghi dữ liệu (cách LiDAR 0,4 m). Còn 1 cờ E3 (`18361`, Cyclist dài 1,24 m) để K1 xem camera.
