@@ -20,7 +20,7 @@
 
 | Phần | Frame | T | K1 | K2 | Task ID |
 | --- | --- | --- | --- | --- | --- |
-| L1 | s02f46 s01f05 s05f26 s01f18 s02f20 s03f02 | Huy | Khai | Khanh | Chưa tạo |
+| L1 | s02f46 s01f05 s05f26 s01f18 s02f20 s03f02 | Huy | Khai | Khanh | 84 |
 | L2 | s01f08 s01f28 s02f15 s04f08 s01f59 s03f53 | Khai | Khanh | Minh | 47 |
 | L3 | s04f58 s04f02 s03f23 s04f20 s03f14 s03f56 | Khanh | Minh | Huy | 44 |
 | L4 | s02f57 s02f45 s04f01 s03f40 s02f54 s03f36 | Minh | Huy | Khai | 45 (máy Minh, CVAT 2.83.0) |
@@ -36,9 +36,30 @@
 
 ## Trạng thái và việc còn chờ
 
-- Đã chọn frame và tạo hai lịch; chưa tạo task Day 24 hoặc nạp pre-label.
-- Chưa chỉ định frame khó, chưa có snapshot hay kết quả QC/Gold.
+- Đã chọn frame và tạo hai lịch; cả 4 phần việc đã tạo task (L1 84, L2 47, L3 44, L4 45) và nạp pre-label.
+- Chưa chỉ định frame khó. Đã có snapshot gốc `snapshots/r0_L1.csv`; chưa có snapshot sau lượt T/K1/K2 hay kết quả QC/Gold.
 - Task ở máy tác giả; K1/K2 sang máy đó để kiểm theo quy định lab.
-- Cập nhật task ID sau khi tạo đúng 6 frame và kiểm camera.
 - L4 (2026-12-10): task 45 `D14-DAY24-N15-L4-A`, 6 frame; pre-label PointPillars với `best_config.json` Day 14 của Minh (score_thr 0,3, range 50 m) → 158 hộp (Car 101, Cyclist 47, Pedestrian 10); `snapshots/r0_L4.csv` xuất trước khi sửa. Cấu hình mặc định cho 243 hộp; chờ nhóm xác nhận cấu hình chung ở T2.
 - L4 lượt T: `snapshots/r1_L4_T.csv` = 42 hộp (giữ 22, sửa 14, xóa 122, thêm 6; chi phí sửa 49,6 so với vẽ từ đầu 42). Trong lượt T, 8 hộp Car bị `R_DAY` gắn cờ E2 (lơ lửng +0,31…+0,74 m) được hạ đáy về mặt đất ước tính của `checks_starter.ground_z` bằng script, và 1 hộp nghiêng được đưa về rx = ry = 0 (R-K5-04); xóa 1 hộp trùng xe ghi dữ liệu (cách LiDAR 0,4 m). Còn 1 cờ E3 (`18361`, Cyclist dài 1,24 m) để K1 xem camera.
+
+## Chuẩn bị L1 của Huy
+
+- CVAT: 2.84.0; SDK: 2.84.0. `pp_selftest.py --data <Data-VF>` trong môi trường Day 14 đã báo `TẤT CẢ OK`.
+- [Task 84](http://localhost:8080/tasks/84), [job 159](http://localhost:8080/tasks/84/jobs/159), tên `D14-DAY24-N15-L1-A` theo quy ước đặt tên của công cụ Day 14. Đây là phần việc Day 24/L1, không phải tập frame Day 14 cũ.
+- Dùng `scripts/vf_cvat.py prelabel` của repo Day 14 với `--student DAY24-N15-L1 --task A --frames <local/frames_L1.txt>` để tạo task trống; không dùng `--replace`.
+- Chạy `scripts/pp_prelabel.py` của Day 14 trên đúng danh sách L1, dùng cấu hình sẵn có của Huy tại `d14_215/best_config.json`: `score_thr=0.5`, `passes=4`, `range_m=50`. Chưa có cấu hình của thành viên khác để so sánh chi phí sửa; không khẳng định đây là cấu hình tốt nhất của cả nhóm.
+- Kết quả model lưu local ở `local/pp_L1.json`, chuyển bằng `scripts/prelabel.py to-csv` thành `local/pre_L1.csv`, rồi `push` vào task trống: 90 cuboid, 0 hộp bị bỏ qua.
+- Snapshot `snapshots/r0_L1.csv`: 90 cuboid có ID thật từ CVAT, xuất ngay sau nạp, trước lượt tác giả. Phân lớp: Car 75, Cyclist 13, Pedestrian 2; task vẫn có đủ 5 lớp theo đề.
+- Đã gọi API đọc related images của cả 6 frame: mỗi frame trả về ZIP có 7 ảnh camera, tổng 42 ảnh. Không đưa các ảnh này vào hồ sơ Public.
+- CVAT sắp frame theo tên tăng dần; danh sách gán việc vẫn giữ nguyên, các công cụ nối bằng mã frame.
+
+| Thứ tự trong CVAT (từ 0) | Frame | Cuboid r0 | Ảnh camera |
+| --- | --- | --- | --- |
+| 0 | s01f05 | 16 | 7 |
+| 1 | s01f18 | 15 | 7 |
+| 2 | s02f20 | 14 | 7 |
+| 3 | s02f46 | 10 | 7 |
+| 4 | s03f02 | 15 | 7 |
+| 5 | s05f26 | 20 | 7 |
+
+Căn cứ chuẩn bị: `../README.md`, mục Chuẩn bị nếu làm thực hành CVAT; `../ngay-24/lab-24.md`, các mục Tạo task CVAT 3D và Nạp pre-label và xuất snapshot. Trước khi sửa theo lượt T, nhóm cần chốt guideline v0 theo T1 trong `../docs/lab-day24.html`; không coi pre-label là nhãn đã nghiệm thu.
