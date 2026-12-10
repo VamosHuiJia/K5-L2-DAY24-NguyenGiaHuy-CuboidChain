@@ -1,4 +1,14 @@
-"""Flag cuboids for review using a local VF point cloud and a snapshot CSV."""
+"""Flag cuboids for review using a local VF point cloud and a snapshot CSV.
+
+Nhóm N15 · 7 luật kiểm tự động:
+  - R_DAY     (E2): đáy hộp lệch mặt đất > 0,30 m (starter)
+  - R_SIZE    (E3): kích thước (l, w, h) ngoài khoảng chuẩn ±15% (starter)
+  - R_PTS     (E6): ít hơn 5 điểm LiDAR trong hộp (starter)
+  - R_RANGE   (E6): tâm hộp vượt phạm vi ngang 50 m (R-K5-01)
+  - R_GHOST   (E6): hộp chưa bật occluded, < 30 điểm và ≥ 80% điểm nằm sát mặt đất (Minh)
+  - R_OVERLAP (E6): hai hộp giao trục Z với BEV-IoU ≥ 0,30 (Khanh)
+  - R_YAW     (E1): trục chính PCA cụm điểm lệch yaw > 30° mod 180° trên xe thuôn rõ (Khai)
+"""
 
 import argparse
 import csv
@@ -18,6 +28,20 @@ SIZES = {
     "Cyclist": ((1.6, 3.5), (0.5, 1.5), (1.4, 2.0)),
     "Pedestrian": ((0.3, 0.9), (0.3, 0.9), (0.9, 1.95)),
 }
+
+GHOST_MAX_POINTS = 30
+GHOST_GROUND_BAND = 0.25
+GHOST_GROUND_SHARE = 0.8
+
+OVERLAP_IOU_THR = 0.30
+OVERLAP_SEARCH_RADIUS = 12.0
+
+YAW_CLASSES = {"Car", "Truck", "Bus"}
+YAW_MIN_POINTS = 25
+YAW_MIN_ASPECT = 1.4
+YAW_MIN_EIG_RATIO = 3.0
+YAW_MIN_SPAN_RATIO = 0.35
+YAW_MAX_DIFF_DEG = 30.0
 
 
 class Context:
@@ -69,98 +93,116 @@ def rule_size(box, ctx):
 
 
 def rule_pts(box, ctx):
-    # Few points are a reason to inspect E6, including when a real object is occluded.
     return ["E6"] if len(ctx.points_in_box(box)) < 5 else []
 
 
-def rotated_corners(box):
-    """Four BEV corners in world x/y, in polygon order."""
-    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
-    local = ((box["l"] / 2, box["w"] / 2), (box["l"] / 2, -box["w"] / 2),
-             (-box["l"] / 2, -box["w"] / 2), (-box["l"] / 2, box["w"] / 2))
-    return [(box["x"] + c * u - s * v, box["y"] + s * u + c * v) for u, v in local]
-
-
-def polygon_area(poly):
-    return abs(sum(poly[i][0] * poly[(i + 1) % len(poly)][1]
-                   - poly[(i + 1) % len(poly)][0] * poly[i][1]
-                   for i in range(len(poly))) / 2) if len(poly) >= 3 else 0.0
-
-
-def polygon_intersection(subject, clip):
-    """Sutherland–Hodgman clipping for two convex polygons, either winding."""
-    output = list(subject)
-    orientation = 1 if sum(clip[i][0] * clip[(i + 1) % len(clip)][1]
-                          - clip[(i + 1) % len(clip)][0] * clip[i][1]
-                          for i in range(len(clip))) >= 0 else -1
-    for i, a in enumerate(clip):
-        b = clip[(i + 1) % len(clip)]
-        incoming, output = output, []
-        if not incoming:
-            break
-        def side(p):
-            return orientation * ((b[0] - a[0]) * (p[1] - a[1])
-                                  - (b[1] - a[1]) * (p[0] - a[0]))
-        prev = incoming[-1]
-        prev_side = side(prev)
-        for curr in incoming:
-            curr_side = side(curr)
-            if (curr_side >= -1e-9) != (prev_side >= -1e-9):
-                dx, dy = curr[0] - prev[0], curr[1] - prev[1]
-                ex, ey = b[0] - a[0], b[1] - a[1]
-                denom = dx * ey - dy * ex
-                if abs(denom) > 1e-12:
-                    t = ((a[0] - prev[0]) * ey - (a[1] - prev[1]) * ex) / denom
-                    output.append((prev[0] + t * dx, prev[1] + t * dy))
-            if curr_side >= -1e-9:
-                output.append(curr)
-            prev, prev_side = curr, curr_side
-    return output
-
-
-def bev_iou(a, b):
-    pa, pb = rotated_corners(a), rotated_corners(b)
-    area_a, area_b = a["l"] * a["w"], b["l"] * b["w"]
-    inter = polygon_area(polygon_intersection(pa, pb))
-    union = area_a + area_b - inter
-    return inter / union if union > 0 else 0.0
-
-
 def rule_range(box, ctx):
-    """R-K5-01: flag boxes whose horizontal center is outside the 50 m scope."""
+    """R-K5-01: flag cuboids whose horizontal center lies outside the 50 m scope."""
     return ["E6"] if math.hypot(box["x"], box["y"]) > 50 else []
 
 
+def rule_ghost(box, ctx):
+    if box.get("occluded"):
+        return []
+    pts = ctx.points_in_box(box)
+    if len(pts) >= GHOST_MAX_POINTS:
+        return []
+    if len(pts) == 0:
+        return ["E6"]
+    ground = ctx.ground_z(box)
+    if ground is None:
+        ground = box["z"] - box["h"] / 2
+    share = float(np.mean(pts[:, 2] <= ground + GHOST_GROUND_BAND))
+    return ["E6"] if share >= GHOST_GROUND_SHARE else []
+
+
+def _bev_corners(box):
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    hl, hw = box["l"] / 2, box["w"] / 2
+    return [
+        (box["x"] + c * u - s * v, box["y"] + s * u + c * v)
+        for u, v in ((hl, hw), (-hl, hw), (-hl, -hw), (hl, -hw))
+    ]
+
+
+def _poly_area(poly):
+    if len(poly) < 3:
+        return 0.0
+    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]))) / 2
+
+
+def _line_cross(p, q, a, b):
+    dx, dy, ex, ey = q[0] - p[0], q[1] - p[1], b[0] - a[0], b[1] - a[1]
+    denom = dx * ey - dy * ex
+    if abs(denom) < 1e-12:
+        return q
+    t = ((a[0] - p[0]) * ey - (a[1] - p[1]) * ex) / denom
+    return p[0] + t * dx, p[1] + t * dy
+
+
+def _clip_poly(subject, clipper):
+    out = subject
+    for (ax, ay), (bx, by) in zip(clipper, clipper[1:] + clipper[:1]):
+        inside = lambda p: (bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax) >= 0
+        src, out = out, []
+        for p, q in zip(src, src[1:] + src[:1]):
+            if inside(q):
+                if not inside(p):
+                    out.append(_line_cross(p, q, (ax, ay), (bx, by)))
+                out.append(q)
+            elif inside(p):
+                out.append(_line_cross(p, q, (ax, ay), (bx, by)))
+        if not out:
+            return []
+    return out
+
+
+def _bev_iou(a, b):
+    inter_poly = _clip_poly(_bev_corners(a), _bev_corners(b))
+    inter = _poly_area(inter_poly)
+    if inter <= 0.0:
+        return 0.0
+    union = a["l"] * a["w"] + b["l"] * b["w"] - inter
+    return inter / union if union > 0.0 else 0.0
+
+
+def _z_overlap(a, b):
+    return abs(a["z"] - b["z"]) < (a["h"] + b["h"]) / 2
+
+
 def rule_overlap(box, ctx):
-    """R-K5-06: flag a cuboid when another cuboid overlaps it by BEV IoU >= 0.30."""
-    for other in ctx.boxes:
-        if other["id"] == box["id"]:
-            continue
-        if bev_iou(box, other) >= 0.30:
+    for other in ctx.neighbors(box, OVERLAP_SEARCH_RADIUS):
+        if _z_overlap(box, other) and _bev_iou(box, other) >= OVERLAP_IOU_THR:
             return ["E6"]
     return []
 
 
-def rule_ghost(box, ctx):
-    """R-K5-01: flag a broad, nearly flat return sitting at the cuboid bottom for visual review."""
-    points = ctx.points_in_box(box)
-    if len(points) < 8:
-        return []  # covered by R_PTS; do not duplicate the same sparse-point trigger
-    bottom = box["z"] - box["h"] / 2
-    z = points[:, 2]
-    dx, dy = points[:, 0] - box["x"], points[:, 1] - box["y"]
-    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
-    u, v = c * dx + s * dy, -s * dx + c * dy
-    if (float(np.ptp(z)) <= 0.12
-            and abs(float(np.median(z)) - bottom) <= 0.18
-            and float(np.ptp(u)) >= 1.0
-            and float(np.ptp(v)) >= 0.45):
-        return ["E6"]
-    return []
-
-
-# The three new candidate rules are scope, duplicate overlap and ground-like ghost screening.
-# Their flags require human review; they do not delete cuboids automatically.
+def rule_yaw(box, ctx):
+    if box.get("cls") not in YAW_CLASSES:
+        return []
+    if box["l"] < box["w"] * YAW_MIN_ASPECT:
+        return []
+    pts = ctx.points_in_box(box)
+    if len(pts) < YAW_MIN_POINTS:
+        return []
+    ground = ctx.ground_z(box)
+    z_cut = (ground if ground is not None else box["z"] - box["h"] / 2) + 0.20
+    obj = pts[pts[:, 2] > z_cut]
+    if len(obj) < YAW_MIN_POINTS:
+        return []
+    xy = obj[:, :2] - obj[:, :2].mean(axis=0)
+    cov = np.cov(xy.T)
+    vals, vecs = np.linalg.eigh(cov)
+    if vals[0] <= 1e-6 or vals[1] / vals[0] < YAW_MIN_EIG_RATIO:
+        return []
+    principal = vecs[:, 1]
+    proj = xy @ principal
+    span = float(proj.max() - proj.min())
+    if span < box["l"] * YAW_MIN_SPAN_RATIO:
+        return []
+    axis_angle = math.atan2(principal[1], principal[0])
+    diff_rad = abs((box["yaw"] - axis_angle + math.pi / 2) % math.pi - math.pi / 2)
+    return ["E1"] if math.degrees(diff_rad) > YAW_MAX_DIFF_DEG else []
 
 
 def load_snapshot(path):
@@ -200,8 +242,6 @@ def load_points(data_dir, frame):
 
 
 def compare_flags(flags, boxes, audit):
-    """Quick check on one snapshot. Only meaningful when the audit errors still exist in it;
-    on a K2 snapshot they were already fixed, so recall would be near zero by construction."""
     comparable = {(box["frame"], box["id"]) for frame in boxes.values() for box in frame}
     with audit.open(newline="", encoding="utf-8-sig") as handle:
         rows = csv.DictReader(handle)
@@ -226,10 +266,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--data-vf", type=Path, required=True)
-    parser.add_argument("--audit", type=Path,
-                        help="Chỉ để thử nhanh trên MỘT snapshot chưa sửa. Recall/precision cho báo cáo: "
-                             "dùng scripts/script_eval.py (chạy trên snapshot T và K1, không phải K2)")
-    parser.add_argument("--out", type=Path, help="Ghi cờ CSV UTF-8 trực tiếp vào tệp")
+    parser.add_argument("--audit", type=Path)
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     rules = [(f"R_{name[5:].upper()}", rule) for name, rule in globals().items()
              if name.startswith("rule_") and callable(rule)]

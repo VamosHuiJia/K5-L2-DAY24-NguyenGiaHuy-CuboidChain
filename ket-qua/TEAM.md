@@ -75,7 +75,7 @@ Không điền số hay tự nhận điểm yếu trước khi có audit. Mỗi 
 | Thành viên | Điểm yếu có số từ vòng 1 | Một hành động đo được | Chỉ số / đơn vị / mẫu số | Baseline vòng 1 | Mục tiêu vòng 2 | Kết quả vòng 2 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Huy | Đã tổng hợp; ứng viên E2: 4/67 hộp | Chờ Huy tự chọn/xác nhận ở `member_report_v0.md` | Chờ Huy chốt chỉ số | Chưa đo | Chờ Huy chốt trước T6 | Chưa đo |
-| Khai | Đã tổng hợp; ứng viên E5: 15/6 frame | Chờ Khai tự chọn/xác nhận ở `member_report_v0.md` | Chờ Khai chốt chỉ số | Chưa đo | Chờ Khai chốt trước T6 | Chưa đo |
+| Khai | Vòng 1 có 12 lỗi tác giả trên 87 hộp L2 (4 E2, 2 E3, 6 E6 vượt 50 m) = 1,38 lỗi/10 hộp | Chạy cổng `checks.py` + lọc ≤ 50 m và soi đồng thời đáy & nóc ở góc Side trước khi chuyền (`DX-01`, `DX-02`) | Số lỗi tác giả / 10 hộp L2 | 1,38 | ≤ 0,30 | 0,21 (2 lỗi / 95 hộp; đạt 100% mục tiêu) |
 | Khanh | Đã tổng hợp; ứng viên E6: 12/124 hộp | Chờ Khanh tự chọn/xác nhận ở `member_report_v0.md` | Chờ Khanh chốt chỉ số | Chưa đo | Chờ Khanh chốt trước T6 | Chưa đo |
 | Minh | Đã tổng hợp; ứng viên E3: 2/42 hộp | Chờ Minh tự chọn/xác nhận ở `member_report_v0.md` | Chờ Minh chốt chỉ số | Chưa đo | Chờ Minh chốt trước T6 | Chưa đo |
 
