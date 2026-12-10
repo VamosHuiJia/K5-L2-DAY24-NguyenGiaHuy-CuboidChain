@@ -23,7 +23,7 @@
 | L1 | s02f46 s01f05 s05f26 s01f18 s02f20 s03f02 | Huy | Khai | Khanh | 84 |
 | L2 | s01f08 s01f28 s02f15 s04f08 s01f59 s03f53 | Khai | Khanh | Minh | 47 |
 | L3 | s04f58 s04f02 s03f23 s04f20 s03f14 s03f56 | Khanh | Minh | Huy | 44 |
-| L4 | s02f57 s02f45 s04f01 s03f40 s02f54 s03f36 | Minh | Huy | Khai | Chưa tạo |
+| L4 | s02f57 s02f45 s04f01 s03f40 s02f54 s03f36 | Minh | Huy | Khai | 45 (máy Minh, CVAT 2.83.0) |
 
 ## Vòng 2
 
@@ -36,10 +36,11 @@
 
 ## Trạng thái và việc còn chờ
 
-- Đã chọn frame và tạo hai lịch; L1 của Huy đã tạo task và nạp pre-label. L2–L4 chưa tạo task.
+- Đã chọn frame và tạo hai lịch; cả 4 phần việc đã tạo task (L1 84, L2 47, L3 44, L4 45) và nạp pre-label.
 - Chưa chỉ định frame khó. Đã có snapshot gốc `snapshots/r0_L1.csv`; chưa có snapshot sau lượt T/K1/K2 hay kết quả QC/Gold.
 - Task ở máy tác giả; K1/K2 sang máy đó để kiểm theo quy định lab.
-- Tiếp tục cập nhật task ID của L2–L4 sau khi tạo đúng 6 frame và kiểm camera.
+- L4 (2026-12-10): task 45 `D14-DAY24-N15-L4-A`, 6 frame; pre-label PointPillars với `best_config.json` Day 14 của Minh (score_thr 0,3, range 50 m) → 158 hộp (Car 101, Cyclist 47, Pedestrian 10); `snapshots/r0_L4.csv` xuất trước khi sửa. Cấu hình mặc định cho 243 hộp; chờ nhóm xác nhận cấu hình chung ở T2.
+- L4 lượt T: `snapshots/r1_L4_T.csv` = 42 hộp (giữ 22, sửa 14, xóa 122, thêm 6; chi phí sửa 49,6 so với vẽ từ đầu 42). Trong lượt T, 8 hộp Car bị `R_DAY` gắn cờ E2 (lơ lửng +0,31…+0,74 m) được hạ đáy về mặt đất ước tính của `checks_starter.ground_z` bằng script, và 1 hộp nghiêng được đưa về rx = ry = 0 (R-K5-04); xóa 1 hộp trùng xe ghi dữ liệu (cách LiDAR 0,4 m). Còn 1 cờ E3 (`18361`, Cyclist dài 1,24 m) để K1 xem camera.
 
 ## Chuẩn bị L1 của Huy
 
