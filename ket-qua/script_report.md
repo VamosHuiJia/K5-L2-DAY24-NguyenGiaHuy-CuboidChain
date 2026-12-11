@@ -99,7 +99,7 @@ Căn cứ `ngay-24/lab-24.md`, mục T4–T6: đánh giá trên snapshot `_T` v�
 
 - **Tổng:** `4/11 = 0,364` recall; `4/16 = 0,250` precision tối thiểu. Không có audit ngoài mẫu.
 - Theo luật: `R_DAY` có `10` cờ, `4` khớp (`4/10=0,400`); `R_YAW` có `6` cờ, không cờ nào khớp audit (`0/6=0,000`). Chưa gọi các cờ không khớp là cờ nhầm.
-- Bốn khớp E2 là L3, IDs `7227`, `7231`, `7252`, `7255`. Đã sửa tọa độ z trong `r2_L3_K1.csv` để đáy hộp trùng ước lượng mặt đường; `r2_L3_K2.csv` giữ nguyên các sửa này.
+- Bốn khớp E2 là L3, IDs `7227`, `7231`, `7252`, `7255`. Đã sửa tọa độ z trong `r2_L3_K1.csv` để đáy hộp trùng ước lượng mặt đường; ở `r2_L3_K2.csv`, Minh đã trả bốn hộp về đáy bản T, nên bốn khớp này chờ Huy xác nhận lại.
 - Cờ L3 `s03f23`, ID `7165`, E1/R_YAW còn lại sau kiểm `r2_L3_K1.csv` và `r2_L3_K2.csv`. Rà soát BEV/Side và điểm thưa, bị che khuất chưa đủ chứng cứ về đầu/đuôi nên giữ nguyên, chờ thành viên/coach phân xử. Các cờ R2 chưa khớp còn lại cũng chưa được phân loại là cờ nhầm.
 
 Kết quả máy được lưu ngoài hồ sơ nộp tại `local/script_eval_r2.json` và `local/script_eval_r2_flags.csv`; có thể tái tạo bằng:

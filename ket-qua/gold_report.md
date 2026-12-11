@@ -4,7 +4,7 @@
 
 Khung báo cáo và cách tính đã được điền theo rubric. **Các kết quả Gold thực tế đang chờ coach chiếu**; nhóm chưa nhận F1, số lỗi hình học hay bảng chuyển tiếp. Không suy ra Gold từ nhãn của nhóm, không dùng nguồn Gold ngoài buổi và không đưa nhãn/box Gold thô vào fork. Theo `SUBMISSION.md`, tệp này chỉ chép các số coach công bố.
 
-**Bộ nhãn được coach yêu cầu dùng:** snapshot v1 sau K2, cùng bộ đã khóa để QC5 (`snapshots/r2_L1_K2.csv` … `r2_L4_K2.csv`). Trạng thái nguồn hiện tại: `r2_L3_K2.csv` và `r2_L4_K2.csv` giống K1 theo byte; cần xác nhận nguồn gốc lượt K2 trước khi coi là phiên bản độc lập đã khóa.
+**Bộ nhãn được coach yêu cầu dùng:** snapshot v1 sau K2, cùng bộ đã khóa để QC5 (`snapshots/r2_L1_K2.csv` … `r2_L4_K2.csv`). Trạng thái nguồn hiện tại: `r2_L4_K2.csv` trùng nội dung K1; cần xác nhận nguồn gốc lượt K2 trước khi coi là phiên bản độc lập đã khóa.
 
 ## 1. Ghép cặp và F1 · tối đa 15 điểm
 

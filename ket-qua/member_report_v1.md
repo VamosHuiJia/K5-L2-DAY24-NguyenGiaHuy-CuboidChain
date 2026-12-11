@@ -19,8 +19,8 @@ Theo yêu cầu của lead, báo cáo áp dụng các mục tiêu đã đề xu�
 
 ## Ghi chú audit vòng 2
 
-Audit hiện có 11 dòng, tất cả `nguon_loi=T`: Huy/L1 có 3 E3, Khai/L2 có 2 lỗi (E2, E3), Khanh/L3 có 4 E2, Minh/L4 có 2 E3. Bốn lỗi L3 được gắn cờ bởi `R_DAY` trước khi sửa và được ghi `co_bi_script_co=1`. Việc rà Data-VF cho bốn ca L3 có AI hỗ trợ theo coach cho phép; chi tiết tọa độ và thay đổi z ở `audit_log_r2.csv`.
+Audit hiện có 15 dòng: 11 dòng `nguon_loi=T` và 4 dòng `nguon_loi=K1`. Trong 11 dòng `T`: Huy/L1 có 3 E3, Khai/L2 có 2 lỗi (E2, E3), Khanh/L3 có 4 E2, Minh/L4 có 2 E3. Bốn dòng `K1` do Minh ghi ở lượt K2 của L3, kết luận đáy bản T của bốn hộp L3 là đúng, trái với bốn dòng E2 tính cho Khanh; kết quả `0,364` của Khanh chờ Huy xác nhận. Bốn lỗi L3 được gắn cờ bởi `R_DAY` trước khi sửa và được ghi `co_bi_script_co=1`. Việc rà Data-VF cho bốn ca L3 có AI hỗ trợ theo coach cho phép; chi tiết tọa độ và thay đổi z ở `audit_log_r2.csv`.
 
-Đã có đủ 12 tệp snapshot vòng 2 theo tên. Tuy nhiên, `r2_L3_K2.csv` là bản sao byte-for-byte của `r2_L3_K1.csv`, và `r2_L4_K2.csv` là bản sao byte-for-byte của `r2_L4_K1.csv`. Vì vậy, tệp đã đủ mặt nhưng chưa chứng minh độc lập lượt kiểm cuối của K2; cần reviewer tương ứng xác nhận trước khi khóa v1 để QC5/Gold. Lab yêu cầu khóa đúng bộ K2 trước QC5 (`ngay-24/lab-24.md`, mục T7–T9; `SUBMISSION.md`, phần QC 5).
+Đã có đủ 12 tệp snapshot vòng 2 theo tên. Tuy nhiên, `r2_L4_K2.csv` trùng nội dung với `r2_L4_K1.csv` (`r2_L3_K2.csv` đã khác K1 ở bốn hộp sau lượt K2 của Minh). Vì vậy, tệp L4 đã đủ mặt nhưng chưa chứng minh độc lập lượt kiểm cuối của K2; cần reviewer tương ứng xác nhận trước khi khóa v1 để QC5/Gold. Lab yêu cầu khóa đúng bộ K2 trước QC5 (`ngay-24/lab-24.md`, mục T7–T9; `SUBMISSION.md`, phần QC 5).
 
-Đây là bản tổng hợp tạm tính từ audit và snapshot đã có, không thay cho xác nhận cá nhân của Huy, Minh hoặc xác nhận lượt CVAT của thành viên được phân công.
+
